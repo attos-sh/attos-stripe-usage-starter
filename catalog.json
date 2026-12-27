@@ -1,0 +1,94 @@
+{
+  "default_currency": "USD",
+  "default_plan_id": "free",
+  "features": [
+    { "id": "api_calls", "kind": "metered", "consumable": true },
+    { "id": "analytics", "kind": "boolean" },
+    { "id": "sso", "kind": "boolean" }
+  ],
+  "plans": [
+    {
+      "id": "free",
+      "auto_enable": true,
+      "set_as_org_default": true,
+      "currency": "USD",
+      "base_price": "0",
+      "price_interval": "month",
+      "price_interval_count": 1,
+      "items": [
+        {
+          "feature_id": "api_calls",
+          "pricing": "free_included",
+          "pooled": false,
+          "included": "100",
+          "reset_interval": "month",
+          "reset_interval_count": 1
+        }
+      ]
+    },
+    {
+      "id": "pro",
+      "currency": "USD",
+      "base_price": "29",
+      "price_interval": "month",
+      "price_interval_count": 1,
+      "free_trial": {
+        "duration_length": 14,
+        "duration_type": "day",
+        "card_required": false,
+        "on_end": "revert"
+      },
+      "items": [
+        {
+          "feature_id": "analytics",
+          "pricing": "free_included",
+          "pooled": false,
+          "included": "0",
+          "reset_interval": "one_off",
+          "reset_interval_count": 1
+        },
+        {
+          "feature_id": "api_calls",
+          "pricing": "free_included",
+          "pooled": false,
+          "included": "10000",
+          "reset_interval": "month",
+          "reset_interval_count": 1
+        }
+      ]
+    },
+    {
+      "id": "scale",
+      "currency": "USD",
+      "base_price": "99",
+      "price_interval": "month",
+      "price_interval_count": 1,
+      "items": [
+        {
+          "feature_id": "analytics",
+          "pricing": "free_included",
+          "pooled": false,
+          "included": "0",
+          "reset_interval": "one_off",
+          "reset_interval_count": 1
+        },
+        {
+          "feature_id": "sso",
+          "pricing": "free_included",
+          "pooled": false,
+          "included": "0",
+          "reset_interval": "one_off",
+          "reset_interval_count": 1
+        },
+        {
+          "feature_id": "api_calls",
+          "pricing": "free_included",
+          "pooled": false,
+          "included": "100000",
+          "reset_interval": "month",
+          "reset_interval_count": 1
+        }
+      ]
+    }
+  ]
+}
