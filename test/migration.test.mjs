@@ -11,7 +11,7 @@ test("buildAdoptRequest preserves renewal window, trial end, and mid-cycle usage
     periodStartMs: 1_760_000_000_000,
     periodEndMs: 1_762_592_000_000,
     trialEndMs: 1_760_604_800_000,
-    usageAdjustments: [{ feature_id: "api_calls", usage: "4200" }],
+    usageAdjustments: [{ feature_id: "api_calls", consumed: "4200" }],
   });
 
   assert.deepEqual(payload, {
@@ -22,7 +22,7 @@ test("buildAdoptRequest preserves renewal window, trial end, and mid-cycle usage
     period_end_ms: 1_762_592_000_000,
     externally_billed: true,
     trial_end_ms: 1_760_604_800_000,
-    usage_adjustments: [{ feature_id: "api_calls", usage: "4200" }],
+    usage_adjustments: [{ feature_id: "api_calls", consumed: "4200" }],
   });
 });
 

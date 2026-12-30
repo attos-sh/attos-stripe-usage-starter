@@ -18,9 +18,11 @@ attos push --config catalog.json
 attos import --manifest manifest.json
 ```
 
+Migrating off another billing provider? Use `attos migrate from-{orb,metronome,lago,stigg,openmeter,autumn,m3ter}` or the zero-upload browser converter at [attos.sh/tools/migrate](https://attos.sh/tools/migrate).
+
 ## 2. Run shadow parity before cutting over
 
-Wire `checkWithShadowParity` from `src/shadow.ts` alongside your existing entitlement check to emit `parity.jsonl`, then require 100.00% agreement:
+Wire `checkWithShadowParity` from `src/shadow.ts` (or `MigrationShadowBridge` in `@attos-sh/sdk` `v0.2.0` for 2-phase `shadow` / `cutover` with optional rollback telemetry) alongside your existing entitlement check to emit `parity.jsonl`, then require 100.00% agreement:
 
 ```sh
 attos parity --input parity.jsonl --min-parity-pct 100.00

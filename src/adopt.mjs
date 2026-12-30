@@ -9,7 +9,7 @@
  *   periodStartMs: number;
  *   periodEndMs: number;
  *   trialEndMs?: number | null;
- *   usageAdjustments?: Array<{ feature_id: string; usage: string }>;
+ *   usageAdjustments?: Array<{ feature_id: string; consumed?: string; remaining?: string }>;
  * }} sub
  */
 export function buildAdoptRequest(sub) {
